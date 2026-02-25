@@ -1,0 +1,52 @@
+# Configuration Netlify pour SentriAI Frontend
+
+[build]
+  command = "npm run build"
+  publish = "build"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "18"
+  NPM_VERSION = "9"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://parseapi.back4app.com/api/:splat"
+  status = 200
+  force = true
+  headers = {X-Forwarded-Host = "parseapi.back4app.com"}
+
+[[redirects]]
+  from = "/parse/*"
+  to = "https://parseapi.back4app.com/parse/:splat"
+  status = 200
+  force = true
+  headers = {X-Forwarded-Host = "parseapi.back4app.com"}
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[context.production.environment]
+  REACT_APP_PARSE_APP_ID = "YOUR_PARSE_APP_ID"
+  REACT_APP_PARSE_SERVER_URL = "https://parseapi.back4app.com"
+  REACT_APP_PARSE_JAVASCRIPT_KEY = "YOUR_PARSE_JAVASCRIPT_KEY"
+
+[context.staging.environment]
+  REACT_APP_PARSE_APP_ID = "YOUR_STAGING_PARSE_APP_ID"
+  REACT_APP_PARSE_SERVER_URL = "https://staging.parseapi.back4app.com"
+  REACT_APP_PARSE_JAVASCRIPT_KEY = "YOUR_STAGING_PARSE_JAVASCRIPT_KEY"
+
+[context.deploy-preview.environment]
+  REACT_APP_PARSE_APP_ID = "YOUR_DEV_PARSE_APP_ID"
+  REACT_APP_PARSE_SERVER_URL = "https://dev.parseapi.back4app.com"
+  REACT_APP_PARSE_JAVASCRIPT_KEY = "YOUR_DEV_PARSE_JAVASCRIPT_KEY"

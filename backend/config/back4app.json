@@ -1,0 +1,246 @@
+{
+  "appName": "SentriAI",
+  "version": "1.0.0",
+  "description": "SentriAI - Plateforme de Conformité AML/KYC",
+  "author": "SentriAI Team",
+  "license": "MIT",
+
+  "parse": {
+    "appId": "YOUR_PARSE_APP_ID",
+    "masterKey": "YOUR_PARSE_MASTER_KEY",
+    "javascriptKey": "YOUR_PARSE_JAVASCRIPT_KEY",
+    "restAPIKey": "YOUR_PARSE_REST_API_KEY",
+    "serverURL": "https://parseapi.back4app.com",
+    "publicServerURL": "https://parseapi.back4app.com"
+  },
+
+  "database": {
+    "uri": "mongodb://YOUR_DATABASE_URI",
+    "name": "SentriAI",
+    "options": {
+      "useNewUrlParser": true,
+      "useUnifiedTopology": true
+    }
+  },
+
+  "server": {
+    "port": 1337,
+    "host": "0.0.0.0",
+    "cloud": "./cloud/index.js"
+  },
+
+  "cloud": {
+    "functions": [
+      "aml.js",
+      "kyc.js",
+      "compliance.js",
+      "reporting.js",
+      "auth.js",
+      "auditLogging.js",
+      "realTimeMonitoring.js",
+      "caseManagement.js",
+      "predictiveAnalytics.js",
+      "ruleManagement.js",
+      "security.js",
+      "monitoring.js",
+      "backup.js",
+      "scalability.js",
+      "systemSecurity.js",
+      "apiIntegration.js",
+      "sanctionsDatabase.js",
+      "pepDatabase.js",
+      "identityVerification.js",
+      "countryRiskAnalysis.js",
+      "advancedUserManagement.js",
+      "permissions.js",
+      "sessionManagement.js",
+      "advancedNotifications.js",
+      "systemAlerts.js",
+      "performanceMonitoring.js",
+      "advancedReporting.js",
+      "workflowManagement.js",
+      "externalIntegrations.js",
+      "externalAPI.js",
+      "webhookManagement.js",
+      "scheduledTasks.js",
+      "systemEvents.js",
+      "systemUpdates.js",
+      "systemUtilities.js",
+      "technicalDocumentation.js",
+      "userDocumentation.js",
+      "regulatoryDocumentation.js",
+      "bestPractices.js",
+      "systemConfiguration.js",
+      "dataEncryption.js",
+      "frontendReporting.js",
+      "frontendComponents.js",
+      "frontendThemes.js",
+      "frontendUpdates.js",
+      "frontendConfig.js",
+      "frontendUtilities.js",
+      "frontendAPI.js",
+      "frontendUIComponents.js",
+      "frontendUtils.js",
+      "frontendNavigation.js",
+      "frontendForms.js",
+      "frontendTables.js",
+      "frontendCharts.js",
+      "deployment.js",
+      "index.js"
+    ],
+
+    "triggers": {
+      "beforeSave": {
+        "Transaction": "aml.js",
+        "Alert": "compliance.js",
+        "Case": "caseManagement.js",
+        "KYCVerification": "kyc.js"
+      },
+      "afterSave": {
+        "Transaction": "auditLogging.js",
+        "Alert": "advancedNotifications.js",
+        "Case": "workflowManagement.js"
+      },
+      "beforeDelete": {
+        "Transaction": "auditLogging.js",
+        "Alert": "auditLogging.js",
+        "Case": "auditLogging.js"
+      }
+    }
+  },
+
+  "classes": [
+    {
+      "className": "Transaction",
+      "fields": [
+        { "name": "userId", "type": "Pointer", "targetClass": "_User" },
+        { "name": "amount", "type": "Number" },
+        { "name": "currency", "type": "String" },
+        { "name": "status", "type": "String" },
+        { "name": "amlRiskScore", "type": "Number" },
+        { "name": "description", "type": "String" },
+        { "name": "category", "type": "String" }
+      ]
+    },
+    {
+      "className": "Alert",
+      "fields": [
+        { "name": "userId", "type": "Pointer", "targetClass": "_User" },
+        { "name": "type", "type": "String" },
+        { "name": "severity", "type": "String" },
+        { "name": "title", "type": "String" },
+        { "name": "description", "type": "String" },
+        { "name": "status", "type": "String" },
+        { "name": "isResolved", "type": "Boolean" },
+        { "name": "assignedTo", "type": "Pointer", "targetClass": "_User" }
+      ]
+    },
+    {
+      "className": "Case",
+      "fields": [
+        { "name": "title", "type": "String" },
+        { "name": "description", "type": "String" },
+        { "name": "caseType", "type": "String" },
+        { "name": "priority", "type": "String" },
+        { "name": "status", "type": "String" },
+        { "name": "assignedTo", "type": "Pointer", "targetClass": "_User" },
+        { "name": "createdBy", "type": "Pointer", "targetClass": "_User" }
+      ]
+    },
+    {
+      "className": "KYCVerification",
+      "fields": [
+        { "name": "userId", "type": "Pointer", "targetClass": "_User" },
+        { "name": "status", "type": "String" },
+        { "name": "verificationType", "type": "String" },
+        { "name": "documentType", "type": "String" },
+        { "name": "riskScore", "type": "Number" }
+      ]
+    },
+    {
+      "className": "ComplianceReport",
+      "fields": [
+        { "name": "reportName", "type": "String" },
+        { "name": "reportType", "type": "String" },
+        { "name": "status", "type": "String" },
+        { "name": "generatedBy", "type": "Pointer", "targetClass": "_User" },
+        { "name": "startDate", "type": "Date" },
+        { "name": "endDate", "type": "Date" }
+      ]
+    },
+    {
+      "className": "AuditLog",
+      "fields": [
+        { "name": "userId", "type": "Pointer", "targetClass": "_User" },
+        { "name": "userEmail", "type": "String" },
+        { "name": "action", "type": "String" },
+        { "name": "details", "type": "Object" },
+        { "name": "timestamp", "type": "Date" }
+      ]
+    }
+  ],
+
+  "security": {
+    "verifyUserEmails": true,
+    "preventLoginWithUnverifiedEmail": false,
+    "emailVerifyTokenValidityDuration": 7200,
+    "accountLockout": {
+      "duration": 18000,
+      "threshold": 3,
+      "unlockOnPasswordReset": true
+    },
+    "passwordPolicy": {
+      "validatorRegex": "^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})",
+      "validationError": "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre",
+      "doNotAllowUsername": true,
+      "maxPasswordAge": 7776000,
+      "maxPasswordHistory": 5,
+      "resetTokenValidityDuration": 7200
+    },
+    "sessionLength": 3600,
+    "allowClientClassCreation": false,
+    "allowExpiredAuthDataToken": false,
+    "revokeSessionOnPasswordReset": true
+  },
+
+  "liveQuery": {
+    "classNames": [
+      "Transaction",
+      "Alert",
+      "Case",
+      "KYCVerification",
+      "Notification"
+    ]
+  },
+
+  "monitoring": {
+    "enabled": true,
+    "metrics": {
+      "enabled": true,
+      "interval": 60000
+    },
+    "alerts": {
+      "enabled": true,
+      "channels": ["email", "push", "in_app"],
+      "thresholds": {
+        "errorRate": 0.05,
+        "responseTime": 5000,
+        "cpuUsage": 80,
+        "memoryUsage": 85
+      }
+    }
+  },
+
+  "performance": {
+    "enableIdempotency": true,
+    "idempotencyOptions": {
+      "paths": ["*.get", "functions/*"],
+      "ttl": 300
+    },
+    "rateLimit": {
+      "windowMs": 900000,
+      "max": 100,
+      "message": "Trop de requêtes depuis cette IP, veuillez réessayer plus tard."
+    }
+  }
+}

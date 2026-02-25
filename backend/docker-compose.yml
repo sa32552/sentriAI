@@ -1,0 +1,103 @@
+version: '3.8'
+
+services:
+  # Base de données MongoDB
+  mongodb:
+    image: mongo:6.0
+    container_name: sentriai-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./config/mongodb-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_DATABASE: SentriAI
+    networks:
+      - sentriai-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  # Serveur Parse
+  parse-server:
+    build: .
+    container_name: sentriai-parse-server
+    restart: unless-stopped
+    ports:
+      - "1337:1337"
+    volumes:
+      - ./cloud:/app/cloud
+      - ./config:/app/config
+      - ./logs:/app/logs
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 1337
+      PARSE_SERVER_APPLICATION_ID: ${PARSE_APP_ID:-dev-sentriai-app-id}
+      PARSE_SERVER_MASTER_KEY: ${PARSE_MASTER_KEY:-dev-sentriai-master-key}
+      PARSE_SERVER_JAVASCRIPT_KEY: ${PARSE_JAVASCRIPT_KEY:-dev-sentriai-javascript-key}
+      PARSE_SERVER_REST_API_KEY: ${PARSE_REST_API_KEY:-dev-sentriai-rest-api-key}
+      PARSE_SERVER_URL: ${PARSE_SERVER_URL:-http://localhost:1337/parse}
+      DATABASE_URI: mongodb://admin:admin123@mongodb:27017/SentriAI?authSource=admin
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - sentriai-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:1337/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Redis pour le cache
+  redis:
+    image: redis:7-alpine
+    container_name: sentriai-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - sentriai-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Nginx pour le reverse proxy
+  nginx:
+    image: nginx:alpine
+    container_name: sentriai-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ./logs/nginx:/var/log/nginx
+    depends_on:
+      - parse-server:
+        condition: service_healthy
+    networks:
+      - sentriai-network
+
+volumes:
+  mongodb_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  sentriai-network:
+    driver: bridge

@@ -1,0 +1,161 @@
+{
+  "appName": "SentriAI - Production",
+  "version": "1.0.0",
+  "description": "SentriAI - Environnement de Production",
+  "environment": "production",
+
+  "parse": {
+    "appId": "YOUR_PARSE_APP_ID",
+    "masterKey": "YOUR_PARSE_MASTER_KEY",
+    "javascriptKey": "YOUR_PARSE_JAVASCRIPT_KEY",
+    "restAPIKey": "YOUR_PARSE_REST_API_KEY",
+    "serverURL": "https://parseapi.back4app.com/parse",
+    "publicServerURL": "https://parseapi.back4app.com"
+  },
+
+  "database": {
+    "uri": "mongodb://YOUR_PRODUCTION_MONGODB_URI",
+    "name": "SentriAI-Production",
+    "options": {
+      "useNewUrlParser": true,
+      "useUnifiedTopology": true,
+      "ssl": true,
+      "retryWrites": true,
+      "w": "majority"
+    }
+  },
+
+  "server": {
+    "port": 1337,
+    "host": "0.0.0.0",
+    "cloud": "./cloud/index.js"
+  },
+
+  "security": {
+    "verifyUserEmails": true,
+    "preventLoginWithUnverifiedEmail": true,
+    "emailVerifyTokenValidityDuration": 7200,
+    "accountLockout": {
+      "duration": 18000,
+      "threshold": 3,
+      "unlockOnPasswordReset": true
+    },
+    "passwordPolicy": {
+      "validatorRegex": "^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})",
+      "validationError": "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre",
+      "doNotAllowUsername": true,
+      "maxPasswordAge": 7776000,
+      "maxPasswordHistory": 5,
+      "resetTokenValidityDuration": 7200
+    },
+    "sessionLength": 3600,
+    "allowClientClassCreation": false,
+    "allowExpiredAuthDataToken": false,
+    "revokeSessionOnPasswordReset": true,
+    "encodeParseObjectInCloudFunction": true,
+    "directAccess": false,
+    "enforcePrivateUsers": true,
+    "enableAnonymousUsers": false
+  },
+
+  "liveQuery": {
+    "classNames": [
+      "Transaction",
+      "Alert",
+      "Case",
+      "KYCVerification",
+      "Notification"
+    ]
+  },
+
+  "monitoring": {
+    "enabled": true,
+    "metrics": {
+      "enabled": true,
+      "interval": 60000
+    },
+    "alerts": {
+      "enabled": true,
+      "channels": ["email", "push", "in_app"],
+      "thresholds": {
+        "errorRate": 0.05,
+        "responseTime": 5000,
+        "cpuUsage": 80,
+        "memoryUsage": 85
+      }
+    },
+    "sentry": {
+      "enabled": true,
+      "dsn": "YOUR_SENTRY_DSN",
+      "environment": "production"
+    }
+  },
+
+  "performance": {
+    "enableIdempotency": true,
+    "idempotencyOptions": {
+      "paths": ["*.get", "functions/*"],
+      "ttl": 300
+    },
+    "rateLimit": {
+      "windowMs": 900000,
+      "max": 100,
+      "message": "Trop de requêtes depuis cette IP, veuillez réessayer plus tard."
+    }
+  },
+
+  "production": {
+    "debug": false,
+    "verbose": false,
+    "hotReload": false,
+    "mockExternalServices": false,
+    "testData": false,
+    "allowTestUsers": false
+  },
+
+  "integrations": {
+    "stripe": {
+      "enabled": true,
+      "testMode": false,
+      "webhookUrl": "https://parseapi.back4app.com/webhooks/stripe"
+    },
+    "sanctions": {
+      "enabled": true,
+      "mockData": false,
+      "cacheResults": true,
+      "cacheDuration": 3600
+    },
+    "pep": {
+      "enabled": true,
+      "mockData": false,
+      "cacheResults": true,
+      "cacheDuration": 3600
+    },
+    "identityVerification": {
+      "enabled": true,
+      "mockData": false,
+      "testMode": false
+    },
+    "email": {
+      "enabled": true,
+      "consoleOutput": false,
+      "testMode": false
+    }
+  },
+
+  "backup": {
+    "enabled": true,
+    "schedule": "0 2 * * *",
+    "retention": 30,
+    "location": "s3://sentriai-backups"
+  },
+
+  "scaling": {
+    "enabled": true,
+    "autoScale": true,
+    "minInstances": 2,
+    "maxInstances": 10,
+    "targetCPU": 70,
+    "targetMemory": 80
+  }
+}

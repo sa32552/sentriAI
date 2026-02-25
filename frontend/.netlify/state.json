@@ -1,0 +1,25 @@
+{
+  "siteId": "",
+  "accountSlug": "",
+  "teamId": "",
+  "userId": "",
+  "auth": {
+    "token": "",
+    "userId": ""
+  },
+  "config": {
+    "build": {
+      "command": "npm run build",
+      "publish": "build"
+    },
+    "functions": {
+      "directory": "netlify/functions"
+    },
+    "plugins": []
+  },
+  "deployment": {
+    "type": "git",
+    "branch": "main",
+    "environment": "production"
+  }
+}

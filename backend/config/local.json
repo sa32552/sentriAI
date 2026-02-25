@@ -1,0 +1,125 @@
+{
+  "appName": "SentriAI - Développement",
+  "version": "1.0.0-dev",
+  "description": "SentriAI - Environnement de Développement Local",
+  "environment": "development",
+
+  "parse": {
+    "appId": "dev-sentriai-app-id",
+    "masterKey": "dev-sentriai-master-key",
+    "javascriptKey": "dev-sentriai-javascript-key",
+    "restAPIKey": "dev-sentriai-rest-api-key",
+    "serverURL": "http://localhost:1337/parse",
+    "publicServerURL": "http://localhost:1337"
+  },
+
+  "database": {
+    "uri": "mongodb://localhost:27017/SentriAI",
+    "name": "SentriAI",
+    "options": {
+      "useNewUrlParser": true,
+      "useUnifiedTopology": true
+    }
+  },
+
+  "server": {
+    "port": 1337,
+    "host": "localhost",
+    "cloud": "./cloud/index.js"
+  },
+
+  "security": {
+    "verifyUserEmails": false,
+    "preventLoginWithUnverifiedEmail": false,
+    "emailVerifyTokenValidityDuration": 7200,
+    "accountLockout": {
+      "duration": 18000,
+      "threshold": 5,
+      "unlockOnPasswordReset": true
+    },
+    "passwordPolicy": {
+      "validatorRegex": "^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{6,})",
+      "validationError": "Le mot de passe doit contenir au moins 6 caractères, une majuscule, une minuscule et un chiffre",
+      "doNotAllowUsername": false,
+      "maxPasswordAge": 0,
+      "maxPasswordHistory": 0,
+      "resetTokenValidityDuration": 7200
+    },
+    "sessionLength": 86400,
+    "allowClientClassCreation": true,
+    "allowExpiredAuthDataToken": true,
+    "revokeSessionOnPasswordReset": false
+  },
+
+  "liveQuery": {
+    "classNames": [
+      "Transaction",
+      "Alert",
+      "Case",
+      "KYCVerification",
+      "Notification"
+    ]
+  },
+
+  "monitoring": {
+    "enabled": true,
+    "metrics": {
+      "enabled": true,
+      "interval": 60000
+    },
+    "alerts": {
+      "enabled": true,
+      "channels": ["console", "in_app"],
+      "thresholds": {
+        "errorRate": 0.10,
+        "responseTime": 10000,
+        "cpuUsage": 90,
+        "memoryUsage": 90
+      }
+    }
+  },
+
+  "performance": {
+    "enableIdempotency": false,
+    "idempotencyOptions": {
+      "paths": ["*.get", "functions/*"],
+      "ttl": 600
+    },
+    "rateLimit": {
+      "windowMs": 600000,
+      "max": 200,
+      "message": "Trop de requêtes depuis cette IP, veuillez réessayer plus tard."
+    }
+  },
+
+  "development": {
+    "debug": true,
+    "verbose": true,
+    "hotReload": true,
+    "mockExternalServices": true,
+    "testData": true
+  },
+
+  "mockServices": {
+    "stripe": {
+      "enabled": true,
+      "testMode": true
+    },
+    "sanctions": {
+      "enabled": true,
+      "mockData": true
+    },
+    "pep": {
+      "enabled": true,
+      "mockData": true
+    },
+    "identityVerification": {
+      "enabled": true,
+      "mockData": true
+    },
+    "email": {
+      "enabled": true,
+      "consoleOutput": true
+    }
+  }
+}
